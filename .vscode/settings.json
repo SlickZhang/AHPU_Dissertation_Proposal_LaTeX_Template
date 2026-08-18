@@ -1,0 +1,47 @@
+{
+  // ============================================================
+  //  LaTeX Workshop 配置 —— 本项目（ctexart + XeLaTeX + biber）
+  //  1) 编译引擎必须是 XeLaTeX（不能用 pdfLaTeX）
+  //  2) 中间文件与 PDF 统一输出到 build/ 目录
+  //     由项目根目录的 .latexmkrc 控制（out_dir=build、pdf_mode=5、biber）
+  // ============================================================
+
+  // 默认使用第一个 recipe
+  "latex-workshop.latex.recipe.default": "first",
+
+  // 编译配方：latexmk 会读取根目录 .latexmkrc
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (XeLaTeX)",
+      "tools": [
+        "latexmk"
+      ]
+    }
+  ],
+
+  // 编译工具：-xelatex 指定 XeLaTeX；不传 -pdf、不传 -outdir，
+  // 让 .latexmkrc 的 pdf_mode=5 与 out_dir=build 生效
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+
+  // 告诉插件 PDF 与中间文件位于 build/（用于内建查看器与正反向搜索）
+  "latex-workshop.latex.outDir": "%DIR%/build",
+
+  // 保存 .tex 文件时自动编译
+  "latex-workshop.latex.autoBuild.run": "onSave",
+
+  // 不自动清理中间文件（如需手动清理，可在终端执行 latexmk -C）
+  "latex-workshop.latex.autoClean.run": "never"
+}

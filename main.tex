@@ -1,0 +1,133 @@
+% !TeX encoding = UTF-8
+% ============================================================
+%  安徽工程大学（AHPU）硕士学位研究生毕业论文（设计）
+%  开题报告论证记录表 —— LaTeX 模板
+%
+%  使用说明：
+%  1. 全文搜索【】并替换为你的个人信息与研究内容；
+%  2. 正文各章节在 contents/ 目录下按节编辑；
+%  3. 参考文献在 refs.bib 中管理，正文用 \cite{key} 引用；
+%  4. 图片放入 figures/ 目录，替换校徽为贵校校徽（figures/fig1.png）；
+%  5. 编译：XeLaTeX + biber（见 README.md 与 .latexmkrc）。
+% ============================================================
+
+\documentclass[zihao=-4, oneside, openany]{ctexart}
+
+\input{setup}
+
+% 西文与数字字体：Times New Roman
+\setmainfont{Times New Roman}
+
+% 宋体加粗 —— 重新定义 songti，启用 AutoFakeBold
+\setCJKfamilyfont{zhsong}[AutoFakeBold = {2.17}]{SimSun}
+\renewcommand*{\songti}{\CJKfamily{zhsong}}
+
+\begin{document}
+
+% ============================================
+%  封面
+% ============================================
+\begin{titlepage}
+
+% 校徽：封面第一个元素，可调左右偏移
+\hspace{-15pt}%        <-- 正数=往右，负数=往左，如 10pt、-5pt
+\IfFileExists{figures/fig1.png}{%
+    \includegraphics[height=2.8cm]{figures/fig1.png}\par
+}{%
+    \fbox{\parbox{3cm}{\centering\small 校徽缺失}}\par
+}
+
+\vspace{0.20cm}
+
+% 标题：黑体 小一(24pt) 居中，两行紧排
+\begin{center}
+{\zihao{-1}\heiti 硕士学位研究生毕业论文（设计）\\[9pt]
+开题报告论证记录表}
+\end{center}
+
+\vspace{2.0cm}
+
+% 题目行：标签 宋体18pt(小二)，内容 宋体15pt(小三)
+% 缩进改 \hspace 的值即可：正数=往右
+{\hspace{5pt}{\zihao{2}\songti 题目：}{\zihao{3}\songti \underline{【论文题目，例如：面向XXX的YYY方法研究】}}\par}
+
+\vspace{30pt}
+
+% 信息行：冒号后等长下划线(6cm)，文字居中
+% —— 以下【】内容请替换为你的个人信息 ——
+{\zihao{4}\songti
+\setlength{\leftskip}{115pt}
+\setlength{\parskip}{19pt}
+\setlength{\parindent}{0pt}
+
+学\quad \quad \quad 号:\underline{\makebox[6cm]{【学号】}}\par
+姓\quad \quad \quad 名:\underline{\makebox[6cm]{【姓名】}}\par
+学\quad \quad \quad 院:\underline{\makebox[6cm]{【学院】}}\par
+专业(领域):\underline{\makebox[6cm]{【专业/领域】}}\par
+研\thinspace \thinspace 究\thinspace \thinspace 方\thinspace \thinspace 向:\underline{\makebox[6cm]{【研究方向】}}\par
+导\thinspace \thinspace 师\thinspace \thinspace 姓\thinspace \thinspace 名:\underline{\makebox[6cm]{【导师（职称）】}}\par
+攻\thinspace \thinspace 读\thinspace \thinspace 学\thinspace \thinspace 位:\underline{\makebox[6cm]{【攻读学位，如：工学硕士】}}\par
+}
+
+\end{titlepage}
+
+% ============================================
+%  正文表格
+% ============================================
+\pagestyle{fancy}
+
+\bodyframetrue
+\begin{bodyframe}
+
+% 表头 —— 正文有 0.25cm 左右内缩，表头用负缩进+加宽补偿，保持与外框齐平（不改表头）
+\zihao{5}\songti
+\renewcommand{\arraystretch}{1.2}
+\noindent\makebox[\linewidth][l]{\hspace*{-0.25cm}%
+\begin{tabular}{@{}>{\centering\arraybackslash}p{3.05cm}|>{\centering\arraybackslash}p{5.55cm}|>{\centering\arraybackslash}p{4.24cm}|>{\centering\arraybackslash}p{\dimexpr\linewidth+0.5cm-3.05cm-5.55cm-4.24cm-6\tabcolsep-3\arrayrulewidth\relax}@{}}
+\hline
+{论文题目} & \multicolumn{3}{c}{【论文题目（与封面一致）】} \\
+\hline
+{选题来源} & 【选题来源，如：研究领域】 & {论文类型} & 【论文类型，如：应用研究】 \\
+\hline
+{开题日期} & 【开题日期，如：2027.01.05】 & {涉\quad 密} & 否 \\
+\hline
+\end{tabular}}
+
+\input{contents/01_basis}
+
+% 主要参考文献 —— 紧接"一、立题依据"之后
+\subsection*{\zihao{-4}\songti\textbf{参考文献}}
+\printbibliography[heading=none]
+
+\input{contents/02_content}
+\input{contents/03_plan}
+\input{contents/04_features}
+\input{contents/05_foundation}
+
+\end{bodyframe}
+
+\newpage
+\bodyframefalse
+
+% Table 2: 学位论文工作计划
+{\setlength{\LTleft}{-3pt}\setlength{\LTright}{-5pt}\input{contents/06_schedule}}
+
+% Table 3: 导师意见（1×1 表格框）
+\noindent\makebox[\dimexpr\linewidth+8.3pt\relax][l]{\hspace*{-3pt}\begin{tabular}{|p{\dimexpr\linewidth+8.3pt-2\tabcolsep\relax}|}
+\hline
+\input{contents/07a_advisor}
+\\ \hline
+\end{tabular}}
+
+% Table 4: 专家名单 + 开题报告专家意见（合并）
+\newpage
+{\setlength{\LTleft}{-3pt}\setlength{\LTright}{-5pt}\input{contents/07bc_combined}}
+
+% Table 5: 专家论证意见（1×1 表格框）
+\noindent\makebox[\dimexpr\linewidth+8.3pt\relax][l]{\hspace*{-3pt}\begin{tabular}{|p{\dimexpr\linewidth+8.3pt-2\tabcolsep\relax}|}
+\hline
+\input{contents/07d_argument}
+\\ \hline
+\end{tabular}}
+
+\end{document}

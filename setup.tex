@@ -1,0 +1,112 @@
+% ============================================
+%  setup.tex — 开题报告宏包配置
+%  完全匹配 Word 格式
+% ============================================
+
+% ---------- 页面布局（精确匹配 Word）----------
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=1.5cm,
+    top=2.54cm,
+    bottom=2.54cm,
+    headheight=45pt,
+    headsep=0.55cm,
+    footskip=1.30cm
+}
+
+% ---------- 段落格式（Word: 小四 12pt, 固定20pt行距, 首行缩进24pt）----------
+\usepackage{setspace}
+\setlength{\baselineskip}{20pt}
+\setlength{\parindent}{24pt}
+\setlength{\parskip}{0pt}
+
+% ---------- 节标题格式（Word: 小四 加粗, 两端对齐, 缩进24pt）----------
+\usepackage{titlesec}
+\titleformat{\section}
+    {\zihao{-4}\heiti}  % 小四 黑体 两端对齐（跟随正文左右内缩）
+    {}{0pt}
+    {}
+\titlespacing{\section}{0pt}{6pt}{3pt}
+
+\titleformat{\subsection}
+    {\zihao{-4}\heiti}
+    {}{0pt}
+    {}
+\titlespacing{\subsection}{0pt}{3pt}{2pt}
+
+\titleformat{\subsubsection}
+    {\zihao{-4}\songti}
+    {}{0pt}
+    {}
+\titlespacing{\subsubsection}{0pt}{3pt}{2pt}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath, amssymb, amsthm}
+
+% ---------- 图表 ----------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ---------- 参考文献 ----------
+\usepackage[backend=biber, style=gb7714-2015]{biblatex}
+\addbibresource{refs.bib}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+% 列表紧凑排版：去掉 enumerate/itemize 自带的额外上下间距，行距与正文一致
+\setlist[enumerate]{topsep=0pt, partopsep=0pt, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{topsep=0pt, partopsep=0pt, itemsep=0pt, parsep=0pt}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+    \IfFileExists{figures/fig1.png}{%
+        \includegraphics[height=43pt]{figures/fig1.png}%
+    }{}%
+}
+\fancyhead[C]{\zihao{-5}\songti \hspace*{6cm}硕士学位研究生毕业论文（设计）开题报告论证记录表}
+\fancyfoot[C]{\zihao{-5} - \thepage\ -}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 首页（封面）不显示页眉
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------- 其他 ----------
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[framemethod=TikZ]{mdframed}
+\newmdenv[linewidth=0.4pt, linecolor=black, backgroundcolor=none, innerleftmargin=0.25cm, innerrightmargin=0.25cm, innertopmargin=0pt, innerbottommargin=0pt, leftmargin=-3pt, rightmargin=-5pt, skipabove=2pt, splittopskip=2pt, splitbottomskip=2pt, skipbelow=2pt, bottomline=false, topline=false, rightline=false, leftline=false]{bodyframe}
+
+% 内容页外框：左右竖线 + 上下横线都画满整个文本区（等宽等长）
+\usepackage{eso-pic}
+\usepackage{changepage}
+\newif\ifbodyframe
+\AddToShipoutPicture{%
+  \ifbodyframe
+    \AtTextLowerLeft{%
+      \color{black}%
+      % 左右两条竖线（整页高）
+      \put(-3pt,0pt){\rule{1pt}{\textheight}}%
+      \put(\dimexpr\textwidth+5pt\relax,0pt){\rule{1pt}{\textheight}}%
+      % 顶部横线
+      \put(-3pt,\textheight){\rule{\dimexpr\textwidth+8pt\relax}{1pt}}%
+      % 底部横线
+      \put(-3pt,0pt){\rule{\dimexpr\textwidth+8pt\relax}{1pt}}%
+    }%
+  \fi
+}
